@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+    <meta charset="UTF-8">
+</head>
+
+<body>
+    <header th:fragment="header" class="site-header">
+        <div class="header-inner">
+            <a th:href="@{/}" class="brand">BrandName</a>
+
+            <nav class="nav-menu" aria-label="Điều hướng chính">
+                <a th:href="@{/}" th:classappend="${currentUri == '/'} ? 'active'">Trang chủ</a>
+                <a th:href="@{/products}"
+                    th:classappend="${#strings.startsWith(currentUri, '/products')} ? 'active'">Sản phẩm</a>
+                <a th:href="@{/about}" th:classappend="${#strings.startsWith(currentUri, '/about')} ? 'active'">Giới
+                    thiệu</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Chuyển chế độ sáng tối">
+                    Dark / Light
+                </button>
+
+                <div sec:authorize="isAuthenticated()">
+                    <span th:text="${#authentication.name}">User</span>
+                    <form th:action="@{/logout}" method="post" class="inline-form">
+                        <button type="submit">Đăng xuất</button>
+                    </form>
+                </div>
+
+                <div sec:authorize="!isAuthenticated()">
+                    <a th:href="@{/login}">Đăng nhập</a>
+                </div>
+            </div>
+        </div>
+    </header>
+</body>
+
+</html>

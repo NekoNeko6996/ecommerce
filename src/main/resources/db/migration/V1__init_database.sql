@@ -12,6 +12,7 @@ CREATE TABLE `user` (
   `deleted_at` timestamp
 );
 
+
 CREATE TABLE `user_role` (
   `user_id` int,
   `role_id` int,
