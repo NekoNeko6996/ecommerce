@@ -1,7 +1,9 @@
-package com.demo.ecommerce.auth.internal.repository.entity;
+package com.demo.ecommerce.auth.internal.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -10,7 +12,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 
 @Entity 
 @Table(name = "role")
@@ -24,14 +26,12 @@ public class RoleEntity {
     private Long id;
 
     @Column(length = 20, nullable = false, unique = true)
-    private String role;
+    @Enumerated(EnumType.STRING)
+    private RoleEnum role;
     
     @Column(name = "created_at", updatable = false)
-    private Instant createdAt;
+    private LocalDateTime createdAt;
 
     @Column(name = "updated_at")
-    private Instant updatedAt;
-
-    @Column(name = "deleted_at")
-    private Instant deletedAt;
+    private LocalDateTime updatedAt;
 }

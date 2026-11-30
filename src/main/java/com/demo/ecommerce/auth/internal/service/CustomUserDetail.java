@@ -1,6 +1,6 @@
 package com.demo.ecommerce.auth.internal.service;
 
-import com.demo.ecommerce.auth.internal.repository.entity.UserEntity;
+import com.demo.ecommerce.auth.internal.entity.UserEntity;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.CredentialsContainer;
 import org.springframework.security.core.GrantedAuthority;
@@ -22,10 +22,10 @@ public class CustomUserDetail implements  UserDetails, CredentialsContainer {
         this.password = user.getHash();
 
         /**
-         * Chuyển đổi UserRole -> RoleE -> Role(name)
+         * Chuyển đổi UserRole -> "ROLE_" + Role(name)
          */
-        this.authorities = user.getUserRoles().stream()
-            .map(ur -> ur.getRole().getRole())
+        this.authorities = user.getRoles().stream()
+            .map(r -> "ROLE_" + r.getRole().toString())
             .map(SimpleGrantedAuthority::new)
             .collect(Collectors.toList());
     }

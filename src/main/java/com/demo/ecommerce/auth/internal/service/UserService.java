@@ -1,7 +1,7 @@
 package com.demo.ecommerce.auth.internal.service;
 
-import com.demo.ecommerce.auth.internal.repository.UserRepositoty;
-import com.demo.ecommerce.auth.internal.repository.entity.UserEntity;
+import com.demo.ecommerce.auth.internal.entity.UserEntity;
+import com.demo.ecommerce.auth.internal.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -12,11 +12,11 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor  
 public class UserService implements UserDetailsService {
 
-    private final UserRepositoty repositoty;
+    private final UserRepository repositoty;
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        UserEntity result = repositoty.findByPhoneWithRoles(username).orElse(null);
+        UserEntity result = repositoty.findByPhoneWithRoles(username).orElseThrow(() -> new UsernameNotFoundException("User Not found."));
         return new CustomUserDetail(result);
     }
 

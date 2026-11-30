@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Registration Page</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS v5.3.8 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+</head>
+
+<body>
+    <header>
+        <!-- place navbar here -->
+    </header>
+    <main>
+        <div class="container-sm">
+            <div class="p-2">
+                <h3 class="text-center">Registration Form</h3>
+                <form action="#" th:action="@{/auth/register}" th:object="${registerDTO}" method="post" class="form">
+                    <div class="mb-2">
+                        <label for="phone">Phone <span class="text-danger">*</span></label>
+                        <input type="text" name="phone" id="phone" th:field="*{phone}" class="form-control">
+                        <ul>
+                            <li th:each="err : ${#fields.errors('phone')}" th:text="${err}" class="text-danger">Phone error</li>
+                        </ul>
+                    </div>
+                    <div class="mb-2">
+                        <label for="email">Email <span class="text-danger">*</span></label>
+                        <input type="text" name="email" id="email" th:field="*{email}" class="form-control">
+                        <ul>
+                            <li th:each="err : ${#fields.errors('email')}" th:text="${err}" class="text-danger">Email error</li>
+                        </ul>
+                    </div>
+                    <div class="mb-2">
+                        <label for="fullname">Full Name <span class="text-danger">*</span></label>
+                        <input type="text" name="fullname" id="fullname" th:field="*{fullname}" class="form-control">
+                        <ul>
+                            <li th:each="err : ${#fields.errors('fullname')}" th:text="${err}">Full name Error</li>
+                        </ul>
+                    </div>
+                    <div class="mb-2">
+                        <label for="password">Password <span class="text-danger">*</span></label>
+                        <input type="password" name="password" id="password" th:field="*{password}" class="form-control">
+                        <ul>
+                            <li th:each="err : ${#fields.errors('password')}" th:text="${err}" class="text-danger">Password error</li>
+                        </ul>
+                    <div class="mb-2">
+                        <input type="submit" value="GO!" class="form-control">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <!-- place footer here -->
+    </footer>
+    <!-- Bootstrap JavaScript Bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

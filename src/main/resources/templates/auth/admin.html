@@ -1,13 +1,7 @@
 <!doctype html>
-<html 
-    lang="en" 
-    data-bs-theme="dark"
-
-    xmlns:th="http://www.thymeleaf.org"
-    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-    >
+<html lang="en" data-bs-theme="light">
     <head>
-        <title layout:title-pattern="$CONTENT_TITLE - Tên Web">Tran Chủ</title>
+        <title>Title</title>
         <!-- Required meta tags -->
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,11 +16,13 @@
     </head>
 
     <body>
-        <header th:replace="~{fragments/header :: header}"></header>
-        
-        <main th:fragment="content"></main>
-        
-        <footer th:replace="~{fragments/footer :: footer}"></footer>
+        <header>
+            <!-- place navbar here -->
+        </header>
+        <main><h1>Admin</h1></main>
+        <footer>
+            <!-- place footer here -->
+        </footer>
         <!-- Bootstrap JavaScript Bundle (includes Popper) -->
         <script
             src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
